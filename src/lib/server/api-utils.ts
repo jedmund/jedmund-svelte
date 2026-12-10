@@ -36,18 +36,15 @@ export function errorResponse(message: string, status = 400, details?: unknown):
 	return jsonResponse(body, status)
 }
 
-// Pagination helper
-export interface PaginationParams {
-	page: number
-	limit: number
-}
-
-export function getPaginationParams(url: URL): PaginationParams {
-	const page = Math.max(1, parseInt(url.searchParams.get('page') || '1'))
-	const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '20')))
-
-	return { page, limit }
-}
+// Pagination: integer query params never become NaN (see query-params.ts)
+export {
+	getIntParam,
+	getPaginationParams,
+	getOffsetPaginationParams,
+	type IntParamOptions,
+	type PaginationParams,
+	type OffsetPaginationParams
+} from './query-params'
 
 export function getPaginationMeta(total: number, page: number, limit: number) {
 	const totalPages = Math.ceil(total / limit)
@@ -60,25 +57,6 @@ export function getPaginationMeta(total: number, page: number, limit: number) {
 		hasNext: page < totalPages,
 		hasPrev: page > 1
 	}
-}
-
-// Offset-based pagination (used by albums, photos)
-export interface OffsetPaginationParams {
-	limit: number
-	offset: number
-}
-
-export function getOffsetPaginationParams(
-	url: URL,
-	defaults: { limit?: number; maxLimit?: number } = {}
-): OffsetPaginationParams {
-	const { limit: defaultLimit = 50, maxLimit = 100 } = defaults
-	const limit = Math.min(
-		maxLimit,
-		Math.max(1, parseInt(url.searchParams.get('limit') || String(defaultLimit)))
-	)
-	const offset = Math.max(0, parseInt(url.searchParams.get('offset') || '0'))
-	return { limit, offset }
 }
 
 export function getOffsetPaginationMeta(total: number, limit: number, offset: number) {

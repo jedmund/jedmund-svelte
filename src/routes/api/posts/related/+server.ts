@@ -2,7 +2,7 @@ import type { RequestHandler } from './$types'
 import { json } from '@sveltejs/kit'
 import { prisma } from '$lib/server/database'
 import redis from '$lib/server/redis-client'
-import { errorResponse } from '$lib/server/api-utils'
+import { errorResponse, getIntParam } from '$lib/server/api-utils'
 
 /**
  * GET /api/posts/related
@@ -11,12 +11,12 @@ import { errorResponse } from '$lib/server/api-utils'
  * Query params:
  * - postId: number (required)
  * - tagIds: string (comma-separated tag IDs)
- * - limit: number (default: 3)
+ * - limit: number (default: 3, max: 10)
  */
 export const GET: RequestHandler = async ({ url }) => {
 	const postIdParam = url.searchParams.get('postId')
 	const tagIdsParam = url.searchParams.get('tagIds')
-	const limit = parseInt(url.searchParams.get('limit') ?? '3')
+	const limit = getIntParam(url, 'limit', { fallback: 3, min: 1, max: 10 })
 
 	if (!postIdParam) {
 		return errorResponse('postId is required', 400)
