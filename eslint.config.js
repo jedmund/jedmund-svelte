@@ -70,7 +70,11 @@ export default [
 			'dist/',
 			'storybook-static/',
 			'artifacts/',
-			'src/lib/components/edra/'
+			'src/lib/components/edra/',
+			'.agents/',
+			'.claude/',
+			'.codex/',
+			'.termic/'
 		]
 	},
 	...storybook.configs['flat/recommended']

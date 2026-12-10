@@ -1,6 +1,6 @@
 # Development validation
 
-Use Node 24 (matching CI) and the `pnpm@10.15.1` version pinned in `package.json`.
+Use Node 26 (matching CI) and the pnpm version pinned in `package.json`.
 Install with `pnpm install --frozen-lockfile`; postinstall generates the Prisma client.
 Do not diagnose editor command errors against stale dependencies: the locked TipTap
 version is 3.28.0 throughout the dependency graph.

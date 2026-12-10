@@ -88,15 +88,15 @@ export async function verifyRenderers(
 		)
 	}
 	if (!existsSync(resolve(root, 'node_modules'))) {
-		const install = spawnSync(
-			'corepack',
-			['pnpm', 'install', '--frozen-lockfile', '--ignore-scripts'],
-			{ cwd: root, env: { ...process.env, CI: 'true' }, encoding: 'utf8' }
-		)
+		const install = spawnSync('pnpm', ['install', '--frozen-lockfile', '--ignore-scripts'], {
+			cwd: root,
+			env: { ...process.env, CI: 'true' },
+			encoding: 'utf8'
+		})
 		if (install.status !== 0)
 			throw new Error(`Baseline dependency installation failed: ${install.stderr}`)
 	}
-	const sync = spawnSync('corepack', ['pnpm', 'exec', 'svelte-kit', 'sync'], {
+	const sync = spawnSync('pnpm', ['exec', 'svelte-kit', 'sync'], {
 		cwd: root,
 		encoding: 'utf8'
 	})

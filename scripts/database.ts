@@ -45,7 +45,7 @@ async function chooseBackup() {
 	}
 }
 function migrate(target: string) {
-	const result = spawnSync('corepack', ['pnpm', 'db:deploy'], {
+	const result = spawnSync('pnpm', ['db:deploy'], {
 		env: { ...process.env, DATABASE_URL: target },
 		encoding: 'utf8'
 	})

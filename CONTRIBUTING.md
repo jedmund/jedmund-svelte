@@ -1,6 +1,6 @@
 # Contributing to jedmund.com
 
-Use Node 24, matching CI, and the pnpm version pinned in `package.json`.
+Use Node 26, matching CI, and the pnpm version pinned in `package.json`.
 Install with `pnpm install --frozen-lockfile`. See the
 [validation guide](docs/validation.md) for synthetic PostgreSQL/Redis setup,
 environment requirements, and validation commands. The workflow in
