@@ -2,15 +2,14 @@ import { Prisma } from '@prisma/client'
 import type { RequestHandler } from './$types'
 import type { UniverseItem } from '$lib/types/universe'
 import { prisma } from '$lib/server/database'
-import { jsonResponse, errorResponse } from '$lib/server/api-utils'
+import { jsonResponse, errorResponse, getOffsetPaginationParams } from '$lib/server/api-utils'
 import { logger } from '$lib/server/logger'
 
 // GET /api/universe - Get mixed feed of published posts and albums
 export const GET: RequestHandler = async (event) => {
 	try {
 		const url = new URL(event.request.url)
-		const limit = parseInt(url.searchParams.get('limit') || '20')
-		const offset = parseInt(url.searchParams.get('offset') || '0')
+		const { limit, offset } = getOffsetPaginationParams(url, { limit: 20 })
 		const tagSlugs = (url.searchParams.get('tags') || '')
 			.split(',')
 			.map((t) => t.trim())

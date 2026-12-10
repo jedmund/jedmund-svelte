@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types'
 import { json } from '@sveltejs/kit'
 import redis from '$lib/server/redis-client'
-import { checkAdminAuth, errorResponse } from '$lib/server/api-utils'
+import { checkAdminAuth, errorResponse, getPaginationParams } from '$lib/server/api-utils'
 import { safeKey } from '$lib/server/cache-keys'
 import { createTag, listTags, TagValidationError } from '$lib/server/tags/operations'
 import { createTagSchema } from '$lib/server/tags/schemas'
@@ -18,8 +18,7 @@ import { createTagSchema } from '$lib/server/tags/schemas'
  * - search: string (optional)
  */
 export const GET: RequestHandler = async ({ url }) => {
-	const page = parseInt(url.searchParams.get('page') ?? '1')
-	const limit = Math.min(parseInt(url.searchParams.get('limit') ?? '50'), 100)
+	const { page, limit } = getPaginationParams(url, { limit: 50 })
 	const sort = (url.searchParams.get('sort') ?? 'name') as 'name' | 'usage' | 'recent'
 	const order = (url.searchParams.get('order') ?? 'asc') as 'asc' | 'desc'
 	const search = url.searchParams.get('search')

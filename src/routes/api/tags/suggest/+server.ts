@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types'
 import { json } from '@sveltejs/kit'
 import redis from '$lib/server/redis-client'
-import { errorResponse } from '$lib/server/api-utils'
+import { errorResponse, getIntParam } from '$lib/server/api-utils'
 import { suggestTags } from '$lib/server/tags/operations'
 import { safeKey } from '$lib/server/cache-keys'
 
@@ -11,11 +11,11 @@ import { safeKey } from '$lib/server/cache-keys'
  *
  * Query params:
  * - q: string (required, min 2 chars)
- * - limit: number (default: 5)
+ * - limit: number (default: 5, max: 20)
  */
 export const GET: RequestHandler = async ({ url }) => {
 	const query = url.searchParams.get('q')
-	const limit = parseInt(url.searchParams.get('limit') ?? '5')
+	const limit = getIntParam(url, 'limit', { fallback: 5, min: 1, max: 20 })
 
 	if (!query || query.length < 2) {
 		return json({ suggestions: [] })
