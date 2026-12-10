@@ -18,3 +18,9 @@ storybook-static/
 artifacts/
 
 .pnpm-store/
+
+# Local agent and editor tooling
+.agents/
+.claude/
+.codex/
+.termic/
