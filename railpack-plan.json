@@ -1,6 +1,6 @@
 {
 	"packages": {
 		"node": "26",
-		"pnpm": "10"
+		"pnpm": "12"
 	}
 }

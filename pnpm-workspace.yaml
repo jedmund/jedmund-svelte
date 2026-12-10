@@ -1,12 +1,19 @@
-onlyBuiltDependencies:
-  - '@musicorum/lastfm'
-  - 'psn-api'
+# Refuse to install on a Node or pnpm outside package.json#engines.
+engineStrict: true
 
-# pnpm 11 requires Git dependencies with prepare scripts to be approved by
-# their immutable tarball URL. Keep onlyBuiltDependencies above for pnpm 10.
+# Git dependencies with prepare scripts are approved by their immutable tarball URL.
+# Everything else ran no build scripts under pnpm 10 and is denied explicitly to keep
+# it that way: Prisma generates in our postinstall, and sharp/esbuild ship prebuilt binaries.
 allowBuilds:
   '@musicorum/lastfm@https://codeload.github.com/jedmund/lastfm/tar.gz/ec56b053a8d00be63bb71b1e0d41c650f859f0ca': true
   'psn-api@https://codeload.github.com/jedmund/psn-api/tar.gz/b8fb93bb18ee3bd8fb2145e632f60aa5171a09b0': true
+  '@parcel/watcher': false
+  '@prisma/client': false
+  '@prisma/engines': false
+  esbuild: false
+  prisma: false
+  sharp: false
+  svelte-preprocess: false
 
 # Keep StarterKit transitive extensions on the same TipTap patch.
 overrides:
