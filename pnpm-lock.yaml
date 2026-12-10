@@ -400,7 +400,7 @@ importers:
         version: 6.16.3(typescript@5.9.3)
       psn-api:
         specifier: github:jedmund/psn-api
-        version: https://codeload.github.com/jedmund/psn-api/tar.gz/b8fb93bb18ee3bd8fb2145e632f60aa5171a09b0
+        version: https://codeload.github.com/jedmund/psn-api/tar.gz/8e732ac1c73eb2176bc751a2a6aba1b6892ae574
       redis:
         specifier: ^4.7.0
         version: 4.7.1
@@ -4116,8 +4116,8 @@ packages:
   psl@1.15.0:
     resolution: {integrity: sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==}
 
-  psn-api@https://codeload.github.com/jedmund/psn-api/tar.gz/b8fb93bb18ee3bd8fb2145e632f60aa5171a09b0:
-    resolution: {tarball: https://codeload.github.com/jedmund/psn-api/tar.gz/b8fb93bb18ee3bd8fb2145e632f60aa5171a09b0}
+  psn-api@https://codeload.github.com/jedmund/psn-api/tar.gz/8e732ac1c73eb2176bc751a2a6aba1b6892ae574:
+    resolution: {gitHosted: true, integrity: sha512-3st5Dnlj+XMgTan5R63FxmvuUL4kPWoNELbV5Kcwtck1xle5bRydG5yIsaP1BIMtu2qyw/+igxOVyIDuIOu7Cw==, tarball: https://codeload.github.com/jedmund/psn-api/tar.gz/8e732ac1c73eb2176bc751a2a6aba1b6892ae574}
     version: 0.0.0-development
     engines: {node: '>=20', pnpm: '>=10'}
 
@@ -8243,7 +8243,7 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  psn-api@https://codeload.github.com/jedmund/psn-api/tar.gz/b8fb93bb18ee3bd8fb2145e632f60aa5171a09b0:
+  psn-api@https://codeload.github.com/jedmund/psn-api/tar.gz/8e732ac1c73eb2176bc751a2a6aba1b6892ae574:
     dependencies:
       isomorphic-unfetch: 3.1.0
     transitivePeerDependencies:
