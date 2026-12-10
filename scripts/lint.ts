@@ -9,7 +9,7 @@ let failed = false
 for (const [name, entry, args] of [
 	['eslint', 'bin/eslint.js', ['.']],
 	['prettier', 'bin/prettier.cjs', ['--check', '.']],
-	['knip', '../bin/knip.js', ['--include', 'files']]
+	['knip', '../bin/knip.js', ['--include', 'files,dependencies,unlisted,binaries,unresolved']]
 ] as const) {
 	console.log(`\n${name}`)
 	const modulePath = name === 'knip' ? 'knip' : `${name}/package.json`

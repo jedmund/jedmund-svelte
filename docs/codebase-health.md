@@ -335,3 +335,14 @@ gallery cancellation and URL controls. Nested-pane smoke verifies Escape closes 
 pane while preserving its composer, defers to a later modal, and fits at 390px.
 Synthetic browser records are removed after verification; no permanent browser-test
 dependency or CI browser suite was introduced.
+
+## Dependency gate
+
+`pnpm lint:unused` also fails on unused, unlisted or unresolved dependencies (GEO-5).
+Knip skips the pinned Edra snapshot, so five packages only that snapshot imports are
+listed in `ignoreDependencies`: `mermaid`, `mode-watcher`,
+`@tiptap/extension-drag-handle`, and its peers `@tiptap/extension-collaboration` and
+`@tiptap/extension-node-range`. The application never reaches Edra's `headless/` UI
+(it uses `src/lib/editor/jedmund/headless/`), but `pnpm check` type-checks the whole
+snapshot, so they stay installed until the snapshot drops that code. `pg_dump` is a
+system binary required by the database scripts (`scripts/README.md`).

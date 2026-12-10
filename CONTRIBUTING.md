@@ -144,7 +144,7 @@ Use the scripts that exist in `package.json`:
 | `pnpm lint:eslint`                   | Code diagnostics                                       |
 | `pnpm lint:format`                   | Formatting check                                       |
 | `pnpm lint:structure`                | File-size limits and shrinking allowances              |
-| `pnpm lint:unused`                   | Confirmed unused files (Knip comprehensive analysis)   |
+| `pnpm lint:unused`                   | Unused files and dependencies (Knip)                   |
 | `pnpm audit:unused`                  | Production reachability report for review              |
 | `pnpm lint`                          | All four lint checks, reporting every result           |
 | `pnpm test`                          | Unit/integration tests and editor fixture verification |
