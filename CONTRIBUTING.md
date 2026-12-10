@@ -169,6 +169,32 @@ Follow the documented fixture, renderer, media-reference, and corpus procedure
 when changing persisted editor schemas. Never commit private corpus artifacts,
 backups, credentials, or production data.
 
+## Tracking work in Kaneo
+
+Planned work lives in the Kaneo project **Geo** (ticket ids `GEO-<n>`).
+
+- **Format.** Write descriptions with **Summary**, **Problem**, **Outcome** and
+  **Acceptance** sections, plus **Scope** when the edges need stating.
+  Acceptance items are checkboxes, and the last one is "Merged and deployed".
+- **Labels.** Every ticket gets at least one label when it's created; don't
+  leave a ticket bare. Reuse the existing names and colours:
+  - `server` — API routes, server modules, database and migrations
+  - `web` — public pages, admin UI and components
+  - `ops` — CI, Railway, deploys and tooling infrastructure
+  - `docs` — documentation-only work
+  - `code-health` — refactors, dependency and lint cleanup
+  - `bug` — something that is broken today, alongside its area label
+- **Subtasks.** When a ticket breaks into steps that can be reviewed or shipped
+  separately, or that need a decision partway through, create each step as its
+  own ticket and link it to the parent as a subtask. Keep small, single-PR
+  tickets as one ticket.
+- **Related work.** Link tickets with `blocks` or `related` relations instead of
+  only mentioning them in prose. Bugs found while working on something else get
+  their own ticket rather than growing the current one.
+- **Status.** Move a ticket to In progress when work starts, In review when its
+  PR is open, and Done once it is merged and the deploy is verified. Reference
+  the ticket in the PR description, and record the outcome on the ticket.
+
 ## Commits and pull requests
 
 Keep PRs focused and independently valid. Describe the concrete behavior change,
