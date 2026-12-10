@@ -231,9 +231,6 @@ importers:
       '@atproto/api':
         specifier: ^0.18.20
         version: 0.18.20
-      '@eslint/js':
-        specifier: ^9.39.1
-        version: 9.39.1
       '@floating-ui/dom':
         specifier: ^1.7.1
         version: 1.7.4
@@ -315,15 +312,6 @@ importers:
       '@tiptap/suggestion':
         specifier: 3.28.0
         version: 3.28.0(@floating-ui/dom@1.7.4)(@tiptap/core@3.28.0(@tiptap/pm@3.28.0))(@tiptap/pm@3.28.0)
-      '@types/fluent-ffmpeg':
-        specifier: ^2.1.27
-        version: 2.1.27
-      '@types/jsonwebtoken':
-        specifier: ^9.0.9
-        version: 9.0.10
-      '@types/leaflet':
-        specifier: ^1.9.18
-        version: 1.9.20
       cloudinary:
         specifier: ^2.6.1
         version: 2.7.0
@@ -397,6 +385,9 @@ importers:
         specifier: ^3.25.30
         version: 3.25.76
     devDependencies:
+      '@eslint/js':
+        specifier: ^9.39.1
+        version: 9.39.1
       '@musicorum/lastfm':
         specifier: github:jedmund/lastfm
         version: https://codeload.github.com/jedmund/lastfm/tar.gz/ec56b053a8d00be63bb71b1e0d41c650f859f0ca
@@ -421,6 +412,15 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^4.0.0-next.6
         version: 4.0.4(supports-color@7.2.0)(svelte@5.39.9)(vite@5.4.20(@types/node@22.18.8)(sass@1.93.2))
+      '@types/fluent-ffmpeg':
+        specifier: ^2.1.27
+        version: 2.1.27
+      '@types/jsonwebtoken':
+        specifier: ^9.0.9
+        version: 9.0.10
+      '@types/leaflet':
+        specifier: ^1.9.18
+        version: 1.9.20
       '@types/node':
         specifier: ^22.0.2
         version: 22.18.8

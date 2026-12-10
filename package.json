@@ -39,6 +39,7 @@
 		"lint:unused": "knip --include files"
 	},
 	"devDependencies": {
+		"@eslint/js": "^9.39.1",
 		"@musicorum/lastfm": "github:jedmund/lastfm",
 		"@poppanator/sveltekit-svg": "^5.0.0-svelte5.4",
 		"@storybook/addon-a11y": "^9.0.9",
@@ -47,6 +48,9 @@
 		"@storybook/sveltekit": "^9.0.9",
 		"@sveltejs/kit": "^2.0.0",
 		"@sveltejs/vite-plugin-svelte": "^4.0.0-next.6",
+		"@types/fluent-ffmpeg": "^2.1.27",
+		"@types/jsonwebtoken": "^9.0.9",
+		"@types/leaflet": "^1.9.18",
 		"@types/node": "^22.0.2",
 		"autoprefixer": "^10.4.19",
 		"eslint": "^9.0.0",
@@ -71,7 +75,6 @@
 	"type": "module",
 	"dependencies": {
 		"@atproto/api": "^0.18.20",
-		"@eslint/js": "^9.39.1",
 		"@floating-ui/dom": "^1.7.1",
 		"@lucide/svelte": "1.24.0",
 		"@prisma/client": "^6.8.2",
@@ -99,9 +102,6 @@
 		"@tiptap/pm": "3.28.0",
 		"@tiptap/starter-kit": "3.28.0",
 		"@tiptap/suggestion": "3.28.0",
-		"@types/fluent-ffmpeg": "^2.1.27",
-		"@types/jsonwebtoken": "^9.0.9",
-		"@types/leaflet": "^1.9.18",
 		"cloudinary": "^2.6.1",
 		"dotenv": "^16.5.0",
 		"exifr": "^7.1.3",
