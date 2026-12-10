@@ -7,7 +7,8 @@
 		"tests/**/*.test.ts",
 		"src/**/*.stories.{js,ts,svelte}",
 		".storybook/*.{js,ts}",
-		"src/**/*.mdx"
+		"src/**/*.mdx",
+		".railway/railway.ts"
 	],
 	"project": [
 		"src/**/*.{ts,js,svelte}!",
@@ -19,9 +20,18 @@
 		".storybook/*.{js,ts}",
 		"src/**/*.stories.{js,ts,svelte}",
 		"src/stories/**",
-		"src/**/*.mdx"
+		"src/**/*.mdx",
+		".railway/*.ts"
 	],
 	"ignore": ["src/lib/components/edra/**", "src/lib/components/admin/SelectField.svelte"],
+	"ignoreDependencies": [
+		"@tiptap/extension-collaboration",
+		"@tiptap/extension-drag-handle",
+		"@tiptap/extension-node-range",
+		"mermaid",
+		"mode-watcher"
+	],
+	"ignoreBinaries": ["pg_dump"],
 	"paths": {
 		"$lib/*": ["src/lib/*"],
 		"$components/*": ["src/lib/components/*"],

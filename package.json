@@ -36,7 +36,7 @@
 		"lint:format": "prettier --check .",
 		"lint:structure": "node --import tsx scripts/check-structure.ts",
 		"audit:unused": "knip --production --include files",
-		"lint:unused": "knip --include files"
+		"lint:unused": "knip --include files,dependencies,unlisted,binaries,unresolved"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.39.1",
