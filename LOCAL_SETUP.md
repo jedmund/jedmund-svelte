@@ -78,14 +78,19 @@ sudo systemctl start postgresql
 
 ```bash
 # Generate Prisma client
-npx prisma generate
+pnpm exec prisma generate
 
-# Run migrations
-npm run db:migrate
+# Build the schema from the migrations
+pnpm db:deploy
 
 # Seed with test data
-npm run db:seed
+pnpm db:seed
 ```
+
+To change the schema later, edit `prisma/schema.prisma` and run
+`pnpm db:migrate --name <change>`. See
+[Database migrations](CONTRIBUTING.md#database-migrations) for how migrations work
+here, including databases created before the 2026-12-11 baseline.
 
 ## Step 4: Start Development Server
 
@@ -145,8 +150,10 @@ curl -X POST \
 3. **Database:** All data is stored locally in PostgreSQL. You can reset it anytime with:
 
    ```bash
-   npx prisma migrate reset
+   pnpm exec prisma migrate reset
    ```
+
+   This drops the local database, reapplies every migration and runs the seed.
 
 4. **Debugging:** Check the console for detailed logs. The logger will show all API requests and database queries in development mode.
 

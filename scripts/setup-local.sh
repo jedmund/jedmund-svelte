@@ -28,7 +28,7 @@ echo "🔧 Generating Prisma client..."
 npx prisma generate
 
 echo "📊 Running database migrations..."
-npx prisma migrate dev --name initial_setup
+npx prisma migrate deploy
 
 echo "✨ Local setup complete!"
 echo ""
