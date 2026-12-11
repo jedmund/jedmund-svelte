@@ -2,7 +2,7 @@
 
 Reviewed September 24, 2026. Priorities agreed September 26, 2026.
 
-This document preserves the original review and proposed scopes. Current dispositions, the completed A–H responsibility refactors, remaining cohesive size exceptions, PR dependencies, and validation are recorded in the [codebase health ledger](codebase-health.md). Database migration repair and dependency modernization remain separate work.
+This document preserves the original review and proposed scopes. Current dispositions, the completed A–H responsibility refactors, remaining cohesive size exceptions, PR dependencies, and validation are recorded in the [codebase health ledger](codebase-health.md). Database migration repair was done in GEO-4 (December 2026): a `0_init` baseline, CI built from migrations, and pre-deploy migrations on Railway. Dependency modernization remains separate work.
 
 ## First PR: green type checking and linting (implemented)
 
@@ -47,7 +47,7 @@ all 56 starting size allowances, and the ordered responsibility-cleanup waves.
 
 [LOCAL_SETUP.md](../LOCAL_SETUP.md) describes Node 18+, port 5173, and Basic Auth. At review time the package required Node 20+, Vite used port 5175, and admin authentication used sessions. README and setup commands also use npm despite the pinned pnpm package manager.
 
-More significantly, [CI](../.github/workflows/edra.yml) uses `prisma db push` because historical migrations assume an existing schema.
+More significantly, [CI](../.github/workflows/edra.yml) used `prisma db push` because historical migrations assumed an existing schema. _Done in GEO-4: the history was squashed into a `0_init` baseline, and CI now builds its database with `prisma migrate deploy` and checks for drift._
 
 - Establish and test an empty-database bootstrap with synthetic seed data.
 - Reconcile migration history through an explicit baseline strategy that preserves existing deployments.

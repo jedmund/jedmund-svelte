@@ -61,8 +61,19 @@ allowances may only cover files already oversized at the comparison commit.
 ## Database and build environment
 
 Use synthetic local data for validation. The CI workflow shows the authoritative
-PostgreSQL 16 / Redis 7 setup and synthetic environment variables. It provisions an
-empty database with `prisma db push` because migration-history repair is a separate task.
+PostgreSQL 16 / Redis 7 setup and synthetic environment variables. It builds the
+empty database with `prisma migrate deploy`, the same way production gets its schema,
+then fails if `prisma migrate diff` finds any difference between that database and
+`prisma/schema.prisma`. Run the same check locally against a freshly migrated database:
+
+```bash
+pnpm exec prisma migrate deploy
+pnpm exec prisma migrate diff --from-url "$DATABASE_URL" \
+  --to-schema-datamodel prisma/schema.prisma --exit-code
+```
+
+Exit code 2 means a schema change is missing its migration, or a migration doesn't
+match the schema.
 
 Set `DATABASE_URL`, `TEST_DATABASE_URL`, `REDIS_URL`, `ADMIN_PASSWORD`, and
 `ADMIN_SESSION_SECRET` explicitly. Builds also need a synthetic `GIANTBOMB_API_KEY`
