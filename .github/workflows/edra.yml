@@ -75,8 +75,14 @@ jobs:
             export QUALITY_BASE_REF=origin/main
           fi
           pnpm lint:structure
-      # The historical migrations assume an existing schema; synthetic CI starts empty.
-      - run: pnpm exec prisma db push --skip-generate
+      # Build the empty CI database the way production gets its schema.
+      - run: pnpm exec prisma migrate deploy
+      - name: Migrations match schema.prisma
+        # Exit code 2 means the migrated database and the schema differ: a schema
+        # change is missing its migration, or a migration doesn't match the schema.
+        run: >-
+          pnpm exec prisma migrate diff --from-url "$DATABASE_URL"
+          --to-schema-datamodel prisma/schema.prisma --exit-code
       - run: pnpm exec tsx scripts/seed-edra-ci.ts
       - run: pnpm test
       - name: Synthetic database round-trip
