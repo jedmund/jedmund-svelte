@@ -24,8 +24,32 @@ UI capabilities never replace server authorization.
 Preserve API responses, persisted identifiers, media relationships, and public
 component contracts during extraction. Characterize existing behavior before
 replacing an implementation. Prisma defines the desired schema; migrations
-implement upgrades. Do not rewrite shipped migrations or assume an empty-database
-bootstrap works: migration-history repair is tracked separately in the cleanup doc.
+implement upgrades. Do not rewrite shipped migrations; see
+[Database migrations](#database-migrations).
+
+## Database migrations
+
+`prisma/migrations/0_init` is the baseline: it builds the whole schema on an empty
+database, and every later change is a new migration on top of it. The history from
+before the baseline lives in `prisma/migrations-archive/` for reference only; Prisma
+never reads it.
+
+- **Add a migration:** change `prisma/schema.prisma`, then run
+  `pnpm db:migrate --name <change>` (`prisma migrate dev`) against your local
+  database. Commit the schema and the new migration folder together. CI fails if
+  they disagree.
+- **Set up a database:** `pnpm db:deploy` (`prisma migrate deploy`) applies every
+  pending migration. `pnpm db:seed` is always a separate, explicit step.
+- **Production:** Railway runs `prisma migrate deploy` in each deploy's pre-deploy
+  step (`.railway/railway.ts`). If it fails, the deploy doesn't take traffic. The
+  build never touches the database.
+- **Databases from before the baseline:** a local database built with the old
+  history, or with `db push`, reports `0_init` as pending. If its schema matches
+  `schema.prisma` (check with `prisma migrate diff --from-url "$DATABASE_URL"
+  --to-schema-datamodel prisma/schema.prisma --exit-code`), mark it with
+  `pnpm exec prisma migrate resolve --applied 0_init`. Otherwise rebuild it from
+  the migrations. Production was marked on 2026-12-11, so clones and dumps taken
+  after that need nothing.
 
 ## Readable code and file size
 
