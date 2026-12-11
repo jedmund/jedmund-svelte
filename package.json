@@ -21,7 +21,6 @@
 		"db:migrate": "prisma migrate dev",
 		"db:seed": "prisma db seed",
 		"db:studio": "prisma studio",
-		"db:init": "tsx scripts/init-db.ts",
 		"db:deploy": "prisma migrate deploy",
 		"db:backup:local": "./scripts/backup-db.sh local",
 		"db:backup:remote": "./scripts/backup-db.sh remote",
