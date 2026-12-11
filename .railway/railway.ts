@@ -11,6 +11,9 @@ export default defineRailway(() => {
 			buildEnvironment: 'V3',
 			builder: 'RAILPACK'
 		},
+		// Runs in each new deploy before it takes traffic, with the private network
+		// available. If it fails, the previous deploy keeps serving.
+		preDeploy: 'pnpm exec prisma migrate deploy',
 		start: 'pnpm run start',
 		healthcheck: '/api/health',
 		replicas: { 'us-west2': 1 },
